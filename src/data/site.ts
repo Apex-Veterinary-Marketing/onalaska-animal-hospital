@@ -81,7 +81,8 @@ export interface SiteInfo {
 // being built and reviewed.
 export const siteInfo: SiteInfo = {
   practiceName: "[Practice Name]",
-  phoneNumber: "(000) 000-0000",
+  phoneNumber: "(608) 668-6777",
+  callTrackingNumber: "+16082002551",
   email: "hello@example.com",
   address: "123 Main St",
   addressLine2: "[City, ST 00000]",
