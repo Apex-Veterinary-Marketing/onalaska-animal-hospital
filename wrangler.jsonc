@@ -7,7 +7,7 @@
 // - Pre-launch preview: set the build variable SITE_URL to the workers.dev
 //   address (see astro.config.mjs); remove it at launch.
 {
-  "name": "skeleton",
+  "name": "onalaska-animal-hospital",
   "compatibility_date": "2026-09-24",
   "assets": {
     "directory": "./dist",
