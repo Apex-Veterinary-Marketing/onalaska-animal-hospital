@@ -60,6 +60,14 @@ const singleSitemap = {
 
 export default defineConfig({
   site: siteUrl,
+  // Old Webflow paths that linked to pages which were never published on the
+  // live site (they 404 there too). Each goes to the closest live page.
+  redirects: {
+    '/grooming-agreement': '/our-forms/grooming-agreement-form',
+    '/cat-grooming-inquiry': '/our-forms/grooming-inquiry-cat',
+    '/dog-grooming-inquiry': '/our-forms/grooming-inquiry-dog',
+    '/services-2/urgent-care-in-onalaska': '/services-2/emergency-vet-in-onalaska',
+  },
   // sitemap() lists every route; singleSitemap turns that into /sitemap.xml,
   // which robots.txt (src/pages/robots.txt.ts) points to.
   integrations: [sitemap(), singleSitemap],
