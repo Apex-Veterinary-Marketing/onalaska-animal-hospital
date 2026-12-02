@@ -1,21 +1,19 @@
 ---
-// Gets a PageHeaderBanner like every other page (2026-09-08) — not just for
-// consistency, the sitewide header relies on a dark hero/banner behind it
-// to render its default transparent+white-text state legibly; a page with
-// no banner would show transparent-white nav text over a plain white body.
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../components/PageHeaderBanner.astro";
+// 404 — exact replica of the live site's Webflow 404 page (src/replica/pages/_404.html).
+const docs = import.meta.glob("../replica/pages/_404.html", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
+const doc = docs["../replica/pages/_404.html"];
+const [head, body] = doc.split("\n<!--REPLICA-BODY-->\n");
 ---
-
-<BaseLayout title="Page Not Found" noindex>
-  <PageHeaderBanner heading="404" />
-  <div class="not-found">
-    <p>Sorry, we couldn't find that page.</p>
-    <a href="/">Back to Home</a>
-  </div>
-</BaseLayout>
-
-<style>
-  .not-found { max-width: 32rem; margin-inline: auto; padding: var(--space-2xl) var(--space-md); text-align: center; }
-  .not-found a { color: var(--main); font-weight: 600; }
-</style>
+<html lang="en" data-wf-domain="onalaskaanimalhospital.com" data-wf-page="654503cccd36c6c0cc00f8de" data-wf-site="60c3b692facb127208f84d87">
+  <head>
+    <meta charset="utf-8" />
+    <Fragment set:html={head} />
+  </head>
+  <body>
+    <Fragment set:html={body} />
+  </body>
+</html>

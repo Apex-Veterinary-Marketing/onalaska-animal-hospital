@@ -1,0 +1,37 @@
+---
+// Every other live page (static pages, CMS templates, forms, search) is an exact
+// replica of the Webflow export. Each page's <head> and <body> live in
+// src/replica/pages/*.html and are indexed by src/replica/pages-manifest.json.
+// Generated from https://onalaskaanimalhospital.com/sitemap.xml — the URLs are
+// unchanged from the live site, so no redirects are needed.
+import manifest from "../replica/pages-manifest.json";
+
+export function getStaticPaths() {
+  return manifest
+    .filter((m) => m.path.startsWith("/") && m.path !== "/")
+    .map((m) => ({ params: { slug: m.path.replace(/^\//, "") }, props: { entry: m } }));
+}
+
+const { entry } = Astro.props;
+const docs = import.meta.glob("../replica/pages/*.html", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
+
+const doc = docs[`../replica/pages/${entry.file}`];
+const [head, body] = doc.split("\n<!--REPLICA-BODY-->\n");
+const attrs = (s: string) =>
+  Object.fromEntries([...s.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+const htmlAttrs = attrs(entry.htmlAttrs);
+const bodyAttrs = attrs(entry.bodyAttrs);
+---
+<html lang="en" {...htmlAttrs}>
+  <head>
+    <meta charset="utf-8" />
+    <Fragment set:html={head} />
+  </head>
+  <body {...bodyAttrs}>
+    <Fragment set:html={body} />
+  </body>
+</html>
