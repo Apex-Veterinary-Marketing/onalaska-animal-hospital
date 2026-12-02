@@ -101,7 +101,7 @@ export const siteInfo: SiteInfo = {
   yelpReviewLink: "https://www.yelp.com/biz/example",
   googleRating: 4.8, // example value — matches the real V2 export's placeholder rating
   googleReviewCount: 120, // example value only, not sourced from anywhere real
-  url: "https://example.com", // REPLACE with the real domain before launch — see the field comment above
+  url: "https://onalaskaanimalhospital.com",
   // Placeholder mark + wordmark (scripts/generate-logo-placeholders.mjs) —
   // proves Header's crossfade renders end-to-end. REPLACE both with the
   // client's real logo files before launch (same public/ paths, or update
