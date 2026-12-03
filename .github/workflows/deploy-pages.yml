@@ -1,0 +1,62 @@
+# Builds the site and deploys it to GitHub Pages.
+#
+# Runs on every push to main, after a blog post is published from an issue
+# (pushes made with GITHUB_TOKEN don't trigger other workflows), every Thursday
+# after the scheduled post release, and on demand from the Actions tab.
+#
+# Pre-launch: the repo variable PAGES_PREVIEW_URL holds the temporary address
+# (https://<repo>.apexveterinarymarketing.com). It is passed to the build as
+# SITE_URL, so canonicals/OG/sitemap point at the preview host and the build is
+# noindexed. When the client's DNS points at GitHub, the custom domain is
+# switched to the real one and PAGES_PREVIEW_URL is deleted, so the next build
+# uses src/data/site.ts's url (production, indexable).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Publish blog post from issue"]
+    types: [completed]
+  schedule:
+    - cron: "30 13 * * 4" # Thursdays 13:30 UTC, after scheduled-publish.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.PAGES_PREVIEW_URL }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
