@@ -63,6 +63,7 @@ export default defineConfig({
   // Old Webflow paths that linked to pages which were never published on the
   // live site (they 404 there too). Each goes to the closest live page.
   redirects: {
+    '/blog/onalaska-animal-hospital-launches-exciting-upgrades': '/blog',
     '/grooming-agreement': '/our-forms/grooming-agreement-form',
     '/cat-grooming-inquiry': '/our-forms/grooming-inquiry-cat',
     '/dog-grooming-inquiry': '/our-forms/grooming-inquiry-dog',
