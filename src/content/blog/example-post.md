@@ -1,4 +1,5 @@
 ---
+draft: true # template placeholder: never published
 postThumbnail: "../../assets/blog/example-post.png"
 thumbnailAlt: "Placeholder image for the example post"
 name: "Example Blog Post"

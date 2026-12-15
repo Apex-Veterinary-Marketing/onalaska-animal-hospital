@@ -1,0 +1,28 @@
+---
+// Posts published from GitHub issues (src/content/blog/<slug>.md), in a saved
+// post page's document — see src/lib/replica-blog.ts. The saved posts keep
+// their own pages ([...slug].astro): a published post with one of their slugs
+// fails the build.
+import { BLOG_BASE } from "../../lib/data/blog";
+import { blogPostDoc, publishedPosts, savedPaths } from "../../lib/replica-blog";
+
+export async function getStaticPaths() {
+  const saved = savedPaths();
+  const posts = await publishedPosts();
+  const taken = posts.map(({ post }) => `${BLOG_BASE}/${post.id}`).filter((p) => saved.has(p));
+  if (taken.length) throw new Error(`A saved blog page already uses ${taken.join(", ")}: publish the post under a different slug.`);
+  return posts.map((p) => ({ params: { slug: p.post.id }, props: { p } }));
+}
+
+const { head, body, htmlAttrs, bodyAttrs } = blogPostDoc(Astro.props.p);
+const attrs = (s: string) => Object.fromEntries([...s.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+---
+<html lang="en" {...attrs(htmlAttrs)}>
+  <head>
+    <meta charset="utf-8" />
+    <Fragment set:html={head} />
+  </head>
+  <body {...attrs(bodyAttrs)}>
+    <Fragment set:html={body} />
+  </body>
+</html>

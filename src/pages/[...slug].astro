@@ -5,6 +5,8 @@
 // Generated from https://onalaskaanimalhospital.com/sitemap.xml — the URLs are
 // unchanged from the live site, so no redirects are needed.
 import manifest from "../replica/pages-manifest.json";
+import { BLOG_BASE } from "../lib/data/blog";
+import { withPublishedListing } from "../lib/replica-blog";
 
 export function getStaticPaths() {
   return manifest
@@ -20,7 +22,9 @@ const docs = import.meta.glob("../replica/pages/*.html", {
 }) as Record<string, string>;
 
 const doc = docs[`../replica/pages/${entry.file}`];
-const [head, body] = doc.split("\n<!--REPLICA-BODY-->\n");
+const [head, savedBody] = doc.split("\n<!--REPLICA-BODY-->\n");
+// The /blog listing shows posts published from issues too (lib/replica-blog.ts).
+const body = entry.path === BLOG_BASE ? await withPublishedListing(savedBody) : savedBody;
 const attrs = (s: string) =>
   Object.fromEntries([...s.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 const htmlAttrs = attrs(entry.htmlAttrs);
